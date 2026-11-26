@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3e7e9">
+  <title>Administración | CROWN NAILS - Valery Rivera</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="admin" class="admin-page">
+  <div id="connection-message" class="notice notice-warning" role="status" hidden></div>
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-crown">👑</span><span>CROWN NAILS - Valery Rivera</span></a><a class="text-link" href="index.html">← Volver al sitio</a></header>
+  <main class="admin-main">
+    <section id="admin-login" class="login-card">
+      <p class="eyebrow">ÁREA PRIVADA</p><h1>Bienvenida, Valery</h1><p>Inicia sesión para administrar tu estudio.</p>
+      <form id="admin-login-form"><label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label><label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-primary" type="submit">Iniciar sesión</button><p id="login-message" class="form-message" role="status"></p></form>
+      <p class="security-note">Este acceso está implementado en el navegador. Para proteger datos reales, configura autenticación y políticas RLS en Supabase antes de publicar.</p>
+    </section>
+    <section id="admin-panel" hidden>
+      <div class="admin-title-row"><div><p class="eyebrow">TU ESTUDIO, A TU MANERA</p><h1>Panel de administración</h1></div><button id="admin-logout" class="button button-outline" type="button">Cerrar sesión</button></div>
+      <div id="admin-notice" class="form-message" role="status"></div>
+      <div class="dashboard-grid">
+        <article class="stat-card"><span>Total de citas</span><strong id="stat-appointments">—</strong></article>
+        <article class="stat-card"><span>Pendientes</span><strong id="stat-pending">—</strong></article>
+        <article class="stat-card"><span>Confirmadas</span><strong id="stat-accepted">—</strong></article>
+        <article class="stat-card"><span>Total de diseños</span><strong id="stat-designs">—</strong></article>
+      </div>
+      <section class="admin-section"><div class="admin-section-heading"><div><p class="eyebrow">AGENDA</p><h2>Gestión de citas</h2></div><button class="button button-outline refresh-admin" type="button">Actualizar</button></div><div id="admin-appointments" class="table-wrap"></div></section>
+      <section id="reviews-admin-section" class="admin-section">
+        <div class="admin-section-heading"><div><p class="eyebrow">OPINIONES DE CLIENTAS</p><h2 id="reviews-admin-title">Reseñas Pendientes</h2></div></div>
+        <div class="review-admin-tabs" role="tablist" aria-label="Gestión de reseñas">
+          <button class="button button-primary review-admin-tab" type="button" role="tab" id="pending-reviews-tab" aria-controls="admin-pending-reviews" aria-selected="true" data-review-tab="pending">Reseñas Pendientes</button>
+          <button class="button button-outline review-admin-tab" type="button" role="tab" id="published-reviews-tab" aria-controls="admin-published-reviews" aria-selected="false" data-review-tab="published">Reseñas Publicadas</button>
+        </div>
+        <div id="admin-pending-reviews" role="tabpanel" aria-labelledby="pending-reviews-tab"></div>
+        <div id="admin-published-reviews" role="tabpanel" aria-labelledby="published-reviews-tab" hidden></div>
+      </section>
+      <section class="admin-section"><div class="admin-section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Servicios</h2></div></div>
+        <form id="service-admin-form" class="admin-form"><input name="id" type="hidden"><label>Nombre<input name="nombre" required maxlength="100"></label><label>Descripción<input name="descripcion" maxlength="300"></label><label>Precio<input name="precio" type="number" min="0" step="0.01" required></label><div class="form-actions"><button class="button button-primary" type="submit">Guardar servicio</button><button class="button button-outline reset-form" type="button" data-form="service-admin-form">Limpiar</button></div></form><div id="admin-services" class="admin-list"></div>
+      </section>
+      <section class="admin-section"><div class="admin-section-heading"><div><p class="eyebrow">INSPIRACIÓN</p><h2>Diseños</h2></div></div>
+        <form id="design-admin-form" class="admin-form"><input name="id" type="hidden"><label>Nombre<input name="nombre" required maxlength="100"></label><label>Categoría<select name="categoria" required></select></label><label>Precio<input name="precio" type="number" min="0" step="0.01" required></label><label>Foto<input id="design-photo" name="foto" type="file" accept="image/*"></label><img id="design-photo-preview" class="photo-preview" alt="Vista previa del diseño" hidden><label class="check-field"><input name="popular" type="checkbox"> Popular</label><label class="check-field"><input name="nuevo" type="checkbox"> Nuevo</label><div class="form-actions"><button class="button button-primary" type="submit">Guardar diseño</button><button class="button button-outline reset-form" type="button" data-form="design-admin-form">Limpiar</button></div></form><div id="admin-designs" class="admin-list"></div>
+      </section>
+      <section class="admin-section"><div class="admin-section-heading"><div><p class="eyebrow">BENEFICIOS</p><h2>Promociones</h2></div></div>
+        <form id="promotion-admin-form" class="admin-form"><input name="id" type="hidden"><label>Título<input name="titulo" required maxlength="120"></label><label>Descripción<input name="descripcion" maxlength="300"></label><label>Descuento<input name="descuento" required maxlength="80" placeholder="Ej. 15%"></label><label>Foto<input id="promotion-photo" name="imagen" type="file" accept="image/*"></label><img id="promotion-photo-preview" class="photo-preview" alt="Vista previa de la promoción" hidden><div class="form-actions"><button class="button button-primary" type="submit">Guardar promoción</button><button class="button button-outline reset-form" type="button" data-form="promotion-admin-form">Limpiar</button></div></form><div id="admin-promotions" class="admin-list"></div>
+      </section>
+      <section class="admin-section"><div class="admin-section-heading"><div><p class="eyebrow">PRESENCIA DEL ESTUDIO</p><h2>Configuración del Local</h2><p class="muted">Estos datos se muestran en la página principal y el pie de página.</p></div></div>
+        <form id="location-config-form" class="admin-form location-admin-form">
+          <input name="id" type="hidden">
+          <label>Nombre del local<input name="nombre_local" required maxlength="120" placeholder="CROWN NAILS - Valery Rivera"></label>
+          <label class="wide-field">Dirección completa<textarea name="direccion" required maxlength="400" rows="2" placeholder="Calle, número, colonia, ciudad y código postal"></textarea></label>
+          <label>Teléfono / WhatsApp<input name="telefono" type="tel" maxlength="30" placeholder="+506 0000 0000"></label>
+          <label>Horario de atención<textarea name="horario" required maxlength="500" rows="3" placeholder="Lunes a viernes: 9:00 a. m. – 7:00 p. m.&#10;Sábado: 8:00 a. m. – 5:00 p. m.&#10;Domingo: Cerrado"></textarea></label>
+          <label>Instagram<input name="instagram" type="url" placeholder="https://instagram.com/tu-cuenta"></label>
+          <div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button><button class="button button-outline reset-form" type="button" data-form="location-config-form">Limpiar</button></div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <a id="floating-whatsapp" class="floating-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Contactar CROWN NAILS - Valery Rivera por WhatsApp" title="Escríbenos por WhatsApp"><span aria-hidden="true">☏</span><span class="floating-whatsapp-label">WhatsApp</span></a>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3e7e9">
+  <meta name="description" content="CROWN NAILS - Valery Rivera. Diseños de uñas, servicios y citas.">
+  <title>CROWN NAILS - Valery Rivera</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="home">
+  <div id="connection-message" class="notice notice-warning" role="status" hidden></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="CROWN NAILS - Valery Rivera, inicio"><span class="brand-crown">👑</span><span id="header-local-name">CROWN NAILS - Valery Rivera</span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#catalogo">Catálogo</a>
+      <a href="#agendar">Agendar cita</a><a href="#consultar">Consultar mi cita</a><a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">TU MOMENTO DE BRILLAR</p>
+        <h1>Tus uñas, tu estilo,<br><em>tu corona.</em></h1>
+        <p class="hero-description">Un espacio para consentirte y lucir unas uñas tan únicas como tú.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#agendar">Agendar una cita</a><a class="button button-light" href="#catalogo">Ver nuestros diseños</a></div>
+        <p class="hero-note">✦ Detalles hechos con amor, para ti.</p>
+      </div>
+      <img class="hero-image" src="graceful-crown-nails.png" alt="Ilustración de Graceful Crown Nails" fetchpriority="high" decoding="async">
+      <span class="hero-stamp">Belleza<br>en cada<br>detalle ✧</span>
+    </section>
+
+    <section class="why-section">
+      <div class="section-heading"><p class="eyebrow">TU BELLEZA, EN BUENAS MANOS</p><h2>¿Por qué elegirnos?</h2><p>Un servicio cuidado de principio a fin, pensado para que disfrutes cada visita.</p></div>
+      <div class="why-grid">
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 5.7 11.6L42.5 18.5l-9.2 9 2.2 12.8L24 34.2l-11.5 6.1 2.2-12.8-9.2-9 12.8-1.9L24 5Z"/></svg></span><h3>Calidad</h3><p>Productos seleccionados y atención al detalle para un acabado impecable.</p></article>
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6.3 17.3-15 21-8.7-3.7-15-11-15-21V11l15-6Z"/><path d="m17 24 5 5 10-11"/></svg></span><h3>Higiene</h3><p>Un espacio limpio y herramientas cuidadas para que te sientas tranquila.</p></article>
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg></span><h3>Puntualidad</h3><p>Respetamos tu tiempo y organizamos cada cita con dedicación.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-intro" id="servicios">
+      <div class="section-heading"><p class="eyebrow">UN CUIDADO ESPECIAL</p><h2>Servicios para sentirte <em>única</em></h2><p>Elige tu favorito y déjanos consentirte.</p></div>
+      <div id="services-list" class="service-grid"><p class="muted">Cargando servicios...</p></div>
+    </section>
+
+    <section class="promo-band">
+      <div class="section-heading"><p class="eyebrow">UN DETALLE PARA TI</p><h2>Promociones <em>especiales</em></h2></div>
+      <div id="promotions-list" class="promo-grid"><p class="muted">Cargando promociones...</p></div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo">
+      <div class="section-heading"><p class="eyebrow">INSPÍRATE</p><h2>Diseños que hablan de <em>ti</em></h2><p>Tu próxima idea favorita está aquí.</p></div>
+      <div class="filter-row" id="catalog-filters" aria-label="Filtrar por categoría"></div>
+      <div class="catalog-block"><div class="block-heading"><h3>Diseños Populares</h3><span>Los favoritos de ustedes ✨</span></div><div id="popular-designs" class="design-grid"></div></div>
+      <div class="catalog-block"><div class="block-heading"><h3>Diseños Nuevos</h3><span>Recién salidos del estudio 🌸</span></div><div id="new-designs" class="design-grid"></div></div>
+      <div class="catalog-block"><div class="block-heading"><h3>Todos los diseños</h3></div><div id="all-designs" class="design-grid"></div></div>
+    </section>
+
+    <section class="booking-section" id="agendar">
+      <div class="booking-intro"><p class="eyebrow">RESERVA TU MOMENTO</p><h2>Agenda tu <em>cita</em></h2><p>Elige tu servicio y una hora disponible. Te confirmaremos lo antes posible.</p><div class="hours-card"><strong>Horario del estudio</strong><span id="booking-hours">Lunes a viernes · 9:00 a. m. – 7:00 p. m.<br>Sábado · 8:00 a. m. – 5:00 p. m.<br>Domingo · Cerrado</span></div></div>
+      <form id="appointment-form" class="form-card">
+        <div class="form-grid">
+          <label>Nombre completo<input name="nombre" autocomplete="name" required maxlength="100"></label>
+          <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required maxlength="25" placeholder="Tu número de contacto"></label>
+          <label>Servicio<select name="servicio" id="appointment-service" required><option value="">Selecciona un servicio</option></select></label>
+          <label>Diseño<select name="diseno" id="appointment-design"><option value="">Aún no lo sé</option></select></label>
+          <label>Fecha<input name="fecha" id="appointment-date" type="date" required></label>
+          <label>Hora disponible<select name="hora" id="appointment-time" required disabled><option value="">Primero elige una fecha</option></select></label>
+          <label class="full-width">Foto de inspiración <span class="label-optional">(opcional)</span><input id="appointment-photo" name="foto" type="file" accept="image/*"><span class="field-help">La imagen se optimiza antes de guardarse.</span></label>
+        </div>
+        <img id="photo-preview" class="photo-preview" alt="Vista previa de la foto" hidden>
+        <div class="form-actions"><button class="button button-primary" type="submit">Enviar solicitud</button></div>
+        <p id="appointment-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section lookup-section" id="consultar">
+      <div class="section-heading"><p class="eyebrow">AQUÍ ESTAMOS PARA TI</p><h2>Consulta tu <em>cita</em></h2><p>Escribe el teléfono que usaste al reservar.</p></div>
+      <form id="lookup-form" class="lookup-form"><label class="sr-only" for="lookup-phone">Teléfono</label><input id="lookup-phone" type="tel" required maxlength="25" placeholder="Tu número de teléfono"><button class="button button-primary" type="submit">Buscar mis citas</button></form>
+      <div id="lookup-results" class="lookup-results" aria-live="polite"></div>
+    </section>
+
+    <section class="review-section">
+      <div class="review-copy"><p class="eyebrow">NOS ENCANTA LEERTE</p><h2>Cuéntanos tu <em>experiencia</em></h2><p>Tu opinión nos ayuda a seguir creando momentos bonitos.</p></div>
+      <form id="review-form" class="review-form">
+        <label>Tu nombre<input name="nombre" required maxlength="80"></label>
+        <label>Tu reseña<textarea name="mensaje" required maxlength="500" rows="3"></textarea></label>
+        <label>Calificación<select name="estrellas" required><option value="5">★★★★★ — Me encantó</option><option value="4">★★★★☆ — Muy bonito</option><option value="3">★★★☆☆ — Bueno</option><option value="2">★★☆☆☆ — Puede mejorar</option><option value="1">★☆☆☆☆ — No fue para mí</option></select></label>
+        <label>Foto <span class="label-optional">(opcional)</span><input id="review-photo" name="foto" type="file" accept="image/*"><span class="field-help">La imagen se optimiza antes de guardarse.</span></label>
+        <img id="review-photo-preview" class="photo-preview" alt="Vista previa de la foto de la reseña" hidden>
+        <button class="button button-primary" type="submit">Dejar mi reseña</button><p id="review-message" class="form-message" role="status"></p>
+      </form>
+      <div class="reviews-heading"><h3>Lo que dicen nuestras clientas</h3><span aria-label="Cinco estrellas">★★★★★</span></div>
+      <div id="reviews-list" class="reviews-list"><p class="muted">Cargando reseñas...</p></div>
+    </section>
+
+    <section class="location-section" id="ubicacion">
+      <div class="section-heading"><p class="eyebrow">SERÁ UN GUSTO RECIBIRTE</p><h2>📍 Encuéntranos</h2><p>Nuestra Ubicación</p></div>
+      <div class="location-layout">
+        <div class="location-card">
+          <span class="location-icon" aria-hidden="true">⌖</span>
+          <p class="eyebrow">CROWN NAILS - VALERY RIVERA</p>
+          <h3 id="location-name">Nuestra Ubicación</h3>
+          <p id="location-address" class="location-address">La dirección estará disponible pronto.</p>
+          <div class="location-hours"><strong>Horario de atención</strong><p id="location-hours">Consulta nuestro horario en el panel de administración.</p></div>
+          <p id="copy-address-message" class="form-message" role="status"></p>
+          <div class="location-actions">
+            <a id="maps-directions" class="button button-primary" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar</a>
+            <button id="copy-address" class="button button-light" type="button" disabled>Copiar dirección</button>
+            <a id="location-whatsapp" class="button button-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+        <div class="map-frame-wrap location-video-wrap">
+          <video id="location-video" class="location-video" autoplay muted loop playsinline>
+            <source src="https://mdporqjpoojvamjcwhne.supabase.co/storage/v1/object/public/videos/WhatsApp%20Video%202026-11-25%20at%203.11.29%20PM.mp4" type="video/mp4">
+          </video>
+          <button id="location-video-sound" class="location-video-sound" type="button" aria-label="Activar sonido" aria-pressed="false">Activar sonido</button>
+          <p class="location-video-caption">Te esperamos 💖</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-brand"><a class="brand" href="#inicio"><span class="brand-crown">👑</span><span id="footer-local-name">CROWN NAILS - Valery Rivera</span></a><p>Un detalle bonito para recordarte que tú eres tu mejor accesorio.</p></div>
+    <div class="footer-column"><h3>Visítanos</h3><p id="footer-address">Nuestra ubicación pronto estará disponible.</p><a id="footer-directions" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" hidden>Mapa y cómo llegar →</a></div>
+    <div class="footer-column"><h3>Horario</h3><p id="footer-hours">Consulta nuestro horario de atención.</p></div>
+    <div class="footer-column"><h3>Conecta con nosotras</h3><div id="footer-social-links" class="social-links"><a id="footer-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+    <small class="footer-copyright">© 2026 CROWN NAILS - Valery Rivera</small>
+  </footer>
+  <a id="floating-whatsapp" class="floating-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Contactar CROWN NAILS - Valery Rivera por WhatsApp" title="Escríbenos por WhatsApp"><span aria-hidden="true">☏</span><span class="floating-whatsapp-label">WhatsApp</span></a>
+</body>
+</html>
