@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3e7e9">
-  <meta name="description" content="CROWN NAILS - Valery Rivera. Diseños de uñas, servicios y citas.">
-  <title>CROWN NAILS - Valery Rivera</title>
+  <meta name="description" content="Uñas acrílicas, esmaltado semipermanente y diseños personalizados en La Unión, Cartago. Agenda tu cita por WhatsApp con Crown Nails Vale.">
+  <title>Crown Nails Vale | Uñas en La Unión, Cartago</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,35 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "Crown Nails Vale",
+    "description": "Servicios de uñas acrílicas, esmaltado semipermanente y diseños personalizados en La Unión, Cartago, Costa Rica.",
+    "url": "https://crown-nailsvaleee.vercel.app/",
+    "image": "https://crown-nailsvaleee.vercel.app/graceful-crown-nails.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "La Unión",
+      "addressRegion": "Cartago",
+      "addressCountry": "CR"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "La Unión"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de uñas",
+      "itemListElement": [
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Uñas acrílicas"}},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Esmaltado semipermanente"}},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Diseños de uñas personalizados"}}
+      ]
+    }
+  }
+  </script>
 </head>
 <body data-page="home">
   <div id="connection-message" class="notice notice-warning" role="status" hidden></div>
@@ -31,10 +60,13 @@
         <p class="eyebrow">TU MOMENTO DE BRILLAR</p>
         <h1>Tus uñas, tu estilo,<br><em>tu corona.</em></h1>
         <p class="hero-description">Un espacio para consentirte y lucir unas uñas tan únicas como tú.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#agendar">Agendar una cita</a><a class="button button-light" href="#catalogo">Ver nuestros diseños</a></div>
+        <div class="hero-actions"><a id="hero-whatsapp" class="button button-primary" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Agenda por WhatsApp</a></div>
         <p class="hero-note">✦ Detalles hechos con amor, para ti.</p>
       </div>
-      <img class="hero-image" src="graceful-crown-nails.png" alt="Ilustración de Graceful Crown Nails" fetchpriority="high" decoding="async">
+      <picture>
+        <source srcset="graceful-crown-nails.webp" type="image/webp">
+        <img class="hero-image" src="graceful-crown-nails.png" alt="Diseños de uñas y corona de Crown Nails Vale" width="786" height="768" fetchpriority="high" decoding="async">
+      </picture>
       <span class="hero-stamp">Belleza<br>en cada<br>detalle ✧</span>
     </section>
 
@@ -134,6 +166,7 @@
     <div class="footer-column"><h3>Visítanos</h3><p id="footer-address">Nuestra ubicación pronto estará disponible.</p><a id="footer-directions" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer" hidden>Mapa y cómo llegar →</a></div>
     <div class="footer-column"><h3>Horario</h3><p id="footer-hours">Consulta nuestro horario de atención.</p></div>
     <div class="footer-column"><h3>Conecta con nosotras</h3><div id="footer-social-links" class="social-links"><a id="footer-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+    <div class="footer-column"><h3>Información</h3><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso Legal</a></div>
     <small class="footer-copyright">© 2026 CROWN NAILS - Valery Rivera</small>
   </footer>
   <a id="floating-whatsapp" class="floating-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Contactar CROWN NAILS - Valery Rivera por WhatsApp" title="Escríbenos por WhatsApp"><span aria-hidden="true">☏</span><span class="floating-whatsapp-label">WhatsApp</span></a>

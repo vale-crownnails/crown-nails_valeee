@@ -147,7 +147,7 @@
 
   function renderDesignList(target, designs, emptyText) {
     target.innerHTML = designs.length ? designs.map((design) => `
-      <article class="design-card"><img class="design-photo" src="${escapeHTML(design.foto || "")}" alt="${escapeHTML(design.nombre)}" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=78'">
+      <article class="design-card"><img class="design-photo" src="${escapeHTML(design.foto || "")}" alt="Diseño de uñas: ${escapeHTML(design.nombre)}" loading="lazy" decoding="async" onerror="this.alt='Diseño de uñas de Crown Nails Vale'; this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=78'">
       <div class="design-info">${design.popular ? '<span class="badge">POPULAR</span>' : ""}${design.nuevo ? '<span class="badge">NUEVO</span>' : ""}
       <h4>${escapeHTML(design.nombre)}</h4><span class="design-category">${escapeHTML(design.categoria)}</span>
       <div class="design-meta"><span class="price">${money(design.precio)}</span></div><button class="button button-light" type="button" data-choose-design="${escapeHTML(design.nombre)}">Elegir para mi cita</button></div></article>`).join("")
@@ -497,7 +497,7 @@
     footerDirections.hidden = false;
 
     const whatsappUrl = phone ? `https://wa.me/${phone}` : "https://wa.me/";
-    ["location-whatsapp", "floating-whatsapp", "footer-whatsapp"].forEach((id) => {
+    ["location-whatsapp", "floating-whatsapp", "footer-whatsapp", "hero-whatsapp"].forEach((id) => {
       const link = document.getElementById(id);
       if (link) link.href = whatsappUrl;
     });
@@ -593,7 +593,9 @@
     if (!locationConfig.error) {
       populateLocationForm(locationConfig.data);
       const phone = String(locationConfig.data?.telefono || "").replace(/\D/g, "");
-      $("#floating-whatsapp").href = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+      const whatsappUrl = phone ? `https://wa.me/${phone}` : "https://wa.me/";
+      $("#floating-whatsapp").href = whatsappUrl;
+      $("#hero-whatsapp").href = whatsappUrl;
     }
   }
 
